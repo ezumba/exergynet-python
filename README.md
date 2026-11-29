@@ -2,7 +2,7 @@
 
 Official Python integration client for **ExergyNet** — external infrastructure for persistent state, bounded evidence retrieval, governed context delivery, and Vanguard OpenAI-compatible inference.
 
-> **Release Candidate Notice:** This package is a qualified release candidate (`0.1.0rc1`) prepared under EDT INC (`ai@exergynet.org`). Public PyPI distribution and final license selection are pending Architect release authorization.
+> **Release Candidate Notice:** This package is a qualified release candidate (`0.1.0rc2`, `Apache-2.0` candidate pending final rights-holder license confirmation and PyPI release authorization) prepared under EDT INC (`ai@exergynet.org`).
 
 ## Capabilities (Aligned to Portal OpenAPI v2.1.0)
 

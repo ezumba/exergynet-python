@@ -8,7 +8,7 @@ import exergynet
 
 
 def test_public_exports_and_version():
-    assert exergynet.__version__ == "0.1.0rc1"
+    assert exergynet.__version__ == "0.1.0rc2"
     assert hasattr(exergynet, "ExergyNetClient")
     assert hasattr(exergynet, "AsyncExergyNetClient")
 

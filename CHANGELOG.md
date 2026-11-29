@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0rc2 (2026-11-29)
+- Prepared Apache-2.0 candidate `LICENSE` and `NOTICE` (pending explicit rights-holder confirmation).
+- Added GitHub repository URL (`https://github.com/ezumba/exergynet-python`) to `pyproject.toml`.
+
 ## 0.1.0rc1 (2026-11-29)
 - Initial release candidate for the official ExergyNet Python SDK (`exergynet`).
 - Added synchronous `ExergyNetClient` and asynchronous `AsyncExergyNetClient` aligned to Portal OpenAPI v2.1.0.

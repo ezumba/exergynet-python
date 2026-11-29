@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "exergynet"
-version = "0.1.0rc1"
+version = "0.1.0rc2"
 description = "Official Python client SDK for ExergyNet persistent state, governed context, and Vanguard inference APIs."
 readme = "README.md"
 requires-python = ">=3.10"
-license = "LicenseRef-EDT-INC-Release-Gate-Pending"
-license-files = ["LICENSE"]
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
 authors = [
     {name = "EDT INC", email = "ai@exergynet.org"},
 ]
@@ -51,6 +51,7 @@ dev = [
 
 [project.urls]
 Homepage = "https://exergynet.org"
+Repository = "https://github.com/ezumba/exergynet-python"
 Documentation = "https://portal.exergynet.org/docs"
 APIReference = "https://portal.exergynet.org/openapi.yaml"
 Research = "https://github.com/ezumba/exergynet-research"
