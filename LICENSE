@@ -1,0 +1,13 @@
+ExergyNet Python SDK — Release Candidate License Notice
+
+Copyright (c) 2026 EDT INC (ai@exergynet.org).
+
+Status: PUBLIC RELEASE LICENSE GATE PENDING ARCHITECT CONFIRMATION.
+
+This release candidate (`exergynet` v0.1.0rc1) is an external API integration client
+prepared by EDT INC. It contains no proprietary substrate algorithms, no internal
+xLMP/VMN/LNES implementations, and no cryptographic proving internals.
+
+Redistribution or publication to PyPI requires explicit Architect authorization
+confirming the public open-source license (recommended: Apache-2.0 or MIT for
+the external SDK client surface) prior to release.
