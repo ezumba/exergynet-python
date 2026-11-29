@@ -18,7 +18,7 @@ from exergynet._http import redact_headers
 
 
 def test_secret_masking_in_repr_and_headers():
-    secret = "sk-exergy-abcdef1234567890abcdef1234567890"
+    secret = "sk-exergy-unit-test-dummy-secret-0000"
     cfg = ClientConfig(api_key=secret)
     assert secret not in repr(cfg)
     assert "sk-exe" in repr(cfg)
@@ -47,7 +47,7 @@ def test_http_error_mapping():
         return httpx.Response(code, json={"error": f"err_{code}"})
 
     client = ExergyNetClient(
-        api_key="sk-exergy-0123456789abcdef0123456789abcdef",
+        api_key="sk-exergy-unit-test-dummy-token-0000",
         max_retries=0,
         transport=httpx.MockTransport(handler),
     )

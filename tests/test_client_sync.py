@@ -11,7 +11,7 @@ from exergynet import ExergyNetClient
 
 def _mock_client(handler):
     return ExergyNetClient(
-        api_key="sk-exergy-0123456789abcdef0123456789abcdef",
+        api_key="sk-exergy-unit-test-dummy-token-0000",
         transport=httpx.MockTransport(handler),
     )
 

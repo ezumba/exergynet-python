@@ -34,7 +34,7 @@ def test_async_client_flow():
             return httpx.Response(404)
 
         async with AsyncExergyNetClient(
-            api_key="sk-exergy-0123456789abcdef0123456789abcdef",
+            api_key="sk-exergy-unit-test-dummy-token-0000",
             transport=httpx.MockTransport(handler),
         ) as client:
             h = await client.health()

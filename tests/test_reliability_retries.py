@@ -36,7 +36,7 @@ def test_post_never_retries_without_idempotency_key():
         return httpx.Response(503, json={"error": "upstream unavailable"})
 
     client = ExergyNetClient(
-        api_key="sk-exergy-0123456789abcdef0123456789abcdef",
+        api_key="sk-exergy-unit-test-dummy-token-0000",
         max_retries=2,
         transport=httpx.MockTransport(handler),
     )
@@ -67,7 +67,7 @@ def test_post_with_idempotency_key_can_retry():
         )
 
     client = ExergyNetClient(
-        api_key="sk-exergy-0123456789abcdef0123456789abcdef",
+        api_key="sk-exergy-unit-test-dummy-token-0000",
         max_retries=2,
         transport=httpx.MockTransport(handler),
     )
