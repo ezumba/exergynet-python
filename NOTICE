@@ -1,11 +1,9 @@
-ExergyNet Python SDK (`exergynet`)
+ExergyNet Python SDK (exergynet)
 Copyright 2026 Ezumba Dynasty Trust
 
-External public developer distribution maintained by EDT INC (ai@exergynet.org).
+Public integration client maintained by EDT INC (ai@exergynet.org).
 
-CANDIDATE NOTICE — LICENSE APPROVAL GATE:
-Apache-2.0 licensing on this repository is prepared as a release candidate
-pending express confirmation by the authorized rights holder. This package
-contains only external API client code and excludes all proprietary
-ExergyNet computational substrate implementations, xLMP/VMN internals,
-LNES execution logic, and proving/settlement internals.
+This product includes software licensed under the Apache License, Version 2.0.
+This repository contains solely external API client interfaces and excludes
+proprietary ExergyNet computational substrate implementations, xLMP/VMN
+internals, LNES execution logic, and proving or settlement internals.
