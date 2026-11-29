@@ -60,6 +60,10 @@ Async usage is available via `AsyncExergyNetClient`.
 - Explicit connect/read timeouts are enforced on every request.
 - Safe, idempotent `GET` requests use bounded retries on transient `429`/`503`/transport errors; non-idempotent `POST` mutations (inference, ingest, proof triggers, billing/budget intents) are **never** automatically retried unless an explicit idempotency key is provided and supported by the endpoint.
 
+## Verified Benchmarks
+
+- **EDT-BENCH-003-GBENCH (2026-11-29):** Controlled matched-model evaluation on LongMemEval-S (`n=500`, `vanguard-pro`) executed via `gbench==0.5.0.post1` using `exergynet==0.1.0` and `exergynet-gbench==0.1.0` — [Report](https://exergynet.org/research-edt-bench-003.html) · [GitHub](https://github.com/ezumba/exergynet-research/tree/main/benchmarks/EDT-BENCH-003) · [Hugging Face](https://huggingface.co/datasets/exergynet/ExergyNet-LongMemEval-S-EDT-BENCH-003-gBench) · [Evidence Explorer](https://huggingface.co/spaces/exergynet/ExergyNet-Evidence-Explorer)
+
 ## External Engagement
 
 Maintained by **EDT INC** (`ai@exergynet.org`).
