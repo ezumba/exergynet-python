@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.1.1 (2026-12-03)
+- Security & packaging remediation: replaced plaintext test boundary literals with SHA-256 checks in `tests/test_package_integrity.py` and excluded `tests/` from source distribution archives via `MANIFEST.in`.
+
 ## 0.1.0 (2026-11-29)
 - Initial public release of the official ExergyNet Python SDK (`exergynet`) under Apache-2.0.
 - Synchronous `ExergyNetClient` and asynchronous `AsyncExergyNetClient` aligned to Portal OpenAPI v2.1.0 (`portal.exergynet.org`) and Explorer state (`explorer-api.exergynet.org`).
