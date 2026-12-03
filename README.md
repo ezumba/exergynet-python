@@ -68,3 +68,18 @@ Async usage is available via `AsyncExergyNetClient`.
 ## External Engagement
 
 Maintained by **EDT INC** (`ai@exergynet.org`).
+
+
+<!-- EXERGYNET_BUILD_AND_EVALUATE -->
+## Build & Evaluate with ExergyNet
+
+1. **Verified Developer Account (`$2.00` Automatic Introductory Credit):** [portal.exergynet.org/?mode=register](https://portal.exergynet.org/?mode=register&src=github&repo=exergynet-python) (`SIGNUP_PROMO_2026_11`, no manual approval; Stripe Checkout `$5.00` min replenishment).
+2. **Install ExergyCode CLI/TUI (`1.0.0-exergycode.4-007e.1`, SHA-256 verified):**
+   - Linux / WSL2: `curl -fsSL https://portal.exergynet.org/downloads/exergycode/install.sh | bash`
+   - Windows PowerShell: `irm https://portal.exergynet.org/downloads/exergycode/install.ps1 | iex`
+3. **Commercial Inference (`/v1`) & Persistent Memory (`/api/xlmp/ingest`):**
+   - Python SDK: `pip install exergynet==0.1.1` (`https://portal.exergynet.org/v1`)
+   - Local MCP memory (`2.1.1` on npm): `npx -y @lnes/vanguard-memory-node`
+4. **Independent EPIES-001 Evaluation (`0` external E4 submissions to date):**
+   - `pip install exergynet-gbench==0.2.1` · [EPIES-001 Standard](https://exergynet.org/epies.html) · [Evaluator Console](https://eval.exergynet.org/evaluator?src=github&repo=exergynet-python)
+5. **Enterprise Engagement (EDT INC):** [exergynet.org/enterprise.html](https://exergynet.org/enterprise.html) · `ai@exergynet.org`
