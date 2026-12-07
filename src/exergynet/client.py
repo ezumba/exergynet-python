@@ -116,10 +116,11 @@ class ExergyNetClient:
         json_body: Optional[Dict[str, Any]] = None,
         files: Optional[Dict[str, Any]] = None,
         idempotency_key: Optional[str] = None,
+        extra_headers: Optional[Dict[str, str]] = None,
     ) -> Dict[str, Any]:
         base = self.config.explorer_base_url if use_explorer else self.config.base_url
         url = f"{base}{path}"
-        extra: Dict[str, str] = {}
+        extra: Dict[str, str] = dict(extra_headers or {})
         if idempotency_key:
             extra["Idempotency-Key"] = idempotency_key
         headers = build_headers(self.config, require_auth=require_auth, extra_headers=extra)
@@ -340,6 +341,7 @@ class ExergyNetClient:
         max_tokens: Optional[int] = None,
         temperature: Optional[float] = None,
         stream: bool = False,
+        architecture: Optional[str] = None,
         extra_body: Optional[Dict[str, Any]] = None,
         idempotency_key: Optional[str] = None,
     ) -> ChatCompletionResponse:
@@ -348,6 +350,12 @@ class ExergyNetClient:
             raise ValidationError("Use chat_completions_raw or streaming endpoint for stream=True")
         if not messages:
             raise ValidationError("messages must not be empty")
+        extra_hdrs: Dict[str, str] = {}
+        if architecture is not None:
+            arch_norm = architecture.strip().lower()
+            if arch_norm not in ("gen0", "gen1"):
+                raise ValidationError("architecture must be 'gen0' or 'gen1'")
+            extra_hdrs["X-ExergyNet-Architecture"] = arch_norm
         body: Dict[str, Any] = {
             "model": model,
             "messages": list(messages),
@@ -365,6 +373,7 @@ class ExergyNetClient:
                 "/v1/chat/completions",
                 json_body=body,
                 idempotency_key=idempotency_key,
+                extra_headers=extra_hdrs or None,
             )
         )
 
@@ -509,10 +518,11 @@ class AsyncExergyNetClient:
         json_body: Optional[Dict[str, Any]] = None,
         files: Optional[Dict[str, Any]] = None,
         idempotency_key: Optional[str] = None,
+        extra_headers: Optional[Dict[str, str]] = None,
     ) -> Dict[str, Any]:
         base = self.config.explorer_base_url if use_explorer else self.config.base_url
         url = f"{base}{path}"
-        extra: Dict[str, str] = {}
+        extra: Dict[str, str] = dict(extra_headers or {})
         if idempotency_key:
             extra["Idempotency-Key"] = idempotency_key
         headers = build_headers(self.config, require_auth=require_auth, extra_headers=extra)
@@ -618,12 +628,19 @@ class AsyncExergyNetClient:
         messages: Sequence[Dict[str, Any]],
         max_tokens: Optional[int] = None,
         temperature: Optional[float] = None,
+        architecture: Optional[str] = None,
         extra_body: Optional[Dict[str, Any]] = None,
         idempotency_key: Optional[str] = None,
     ) -> ChatCompletionResponse:
         _validate_non_empty(model, "model")
         if not messages:
             raise ValidationError("messages must not be empty")
+        extra_hdrs: Dict[str, str] = {}
+        if architecture is not None:
+            arch_norm = architecture.strip().lower()
+            if arch_norm not in ("gen0", "gen1"):
+                raise ValidationError("architecture must be 'gen0' or 'gen1'")
+            extra_hdrs["X-ExergyNet-Architecture"] = arch_norm
         body: Dict[str, Any] = {"model": model, "messages": list(messages), "stream": False}
         if max_tokens is not None:
             body["max_tokens"] = max_tokens
@@ -637,6 +654,7 @@ class AsyncExergyNetClient:
                 "/v1/chat/completions",
                 json_body=body,
                 idempotency_key=idempotency_key,
+                extra_headers=extra_hdrs or None,
             )
         )
 

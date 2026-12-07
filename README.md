@@ -42,10 +42,11 @@ reply = client.xlmp_zk_query(
 )
 print(reply.journal.result, reply.seal.sha256_integrity)
 
-# 3. Call Vanguard inference
+# 3. Call Vanguard inference (GEN0 default, or opt in to global GEN1 executable cognition)
 completion = client.chat_completions(
     model="vanguard-standard",
     messages=[{"role": "user", "content": "Hello from ExergyNet"}],
+    architecture="gen1",  # Optional: "gen0" (default) or "gen1"
 )
 print(completion.choices[0].message.content)
 print(completion.usage)

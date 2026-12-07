@@ -128,3 +128,29 @@ def test_vanguard_chat_completions_and_extract():
             domain="clinical",
         )
         assert ext.extraction["blood_pressure"] == "120/80"
+
+
+def test_vanguard_chat_completions_architecture_header():
+    seen_arch = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen_arch.append(request.headers.get("x-exergynet-architecture"))
+        return httpx.Response(
+            200,
+            json={
+                "id": "chatcmpl-gen1",
+                "object": "chat.completion",
+                "model": "vanguard-pro",
+                "choices": [{"index": 0, "message": {"role": "assistant", "content": "GEN1_OK"}, "finish_reason": "stop"}],
+                "usage": {"prompt_tokens": 5, "completion_tokens": 2, "total_tokens": 7},
+            },
+        )
+
+    with _mock_client(handler) as client:
+        resp = client.chat_completions(
+            model="vanguard-pro",
+            messages=[{"role": "user", "content": "ping"}],
+            architecture="gen1",
+        )
+        assert resp.choices[0].message.content == "GEN1_OK"
+        assert seen_arch == ["gen1"]
