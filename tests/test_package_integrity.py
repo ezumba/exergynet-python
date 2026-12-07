@@ -22,7 +22,7 @@ _IDENT_RE = re.compile(r"[A-Z][A-Z0-9_]{5,}")
 
 
 def test_public_exports_and_version():
-    assert exergynet.__version__ == "0.1.1"
+    assert exergynet.__version__ == "0.1.2"
     assert hasattr(exergynet, "ExergyNetClient")
     assert hasattr(exergynet, "AsyncExergyNetClient")
 
