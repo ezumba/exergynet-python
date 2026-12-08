@@ -33,6 +33,13 @@ from .types import (
     RegisterResponse,
     RotateKeyResponse,
     ServiceCatalogResponse,
+    SettlementExportResponse,
+    SettlementHealthResponse,
+    SettlementIngestResponse,
+    SettlementQuoteResponse,
+    SettlementReceiptResponse,
+    SettlementStatusResponse,
+    SettlementTariffsResponse,
     VaultListResponse,
     XlmpIngestResponse,
     XlmpProofStatusResponse,
@@ -456,6 +463,128 @@ class ExergyNetClient:
             body["pool_id"] = pool_id
         return self._request("POST", "/api/aeris/witness", json_body=body)
 
+    # ── Settlement-as-a-Service (EDT-SINK-009) ───────────────────────────────
+
+    def settlement_health(self) -> SettlementHealthResponse:
+        return SettlementHealthResponse.model_validate(
+            self._request("GET", "/v1/settlement/health", require_auth=False)
+        )
+
+    def settlement_tariffs(self) -> SettlementTariffsResponse:
+        return SettlementTariffsResponse.model_validate(
+            self._request("GET", "/v1/settlement/tariffs", require_auth=False)
+        )
+
+    def settlement_quote(
+        self,
+        *,
+        obligation_count: int,
+        gross_value_per_obligation_micro: int = 10_000,
+        batch_size: int = 10_000,
+        tariff_id: str = "saas_per_ob_v1",
+    ) -> SettlementQuoteResponse:
+        if obligation_count <= 0:
+            raise ValidationError("obligation_count must be positive")
+        return SettlementQuoteResponse.model_validate(
+            self._request(
+                "POST",
+                "/v1/settlement/quote",
+                require_auth=False,
+                json_body={
+                    "obligation_count": obligation_count,
+                    "gross_value_per_obligation_micro": gross_value_per_obligation_micro,
+                    "batch_size": batch_size,
+                    "tariff_id": tariff_id,
+                },
+            )
+        )
+
+    def settlement_ingest(
+        self,
+        *,
+        obligations: Sequence[Dict[str, Any]],
+        idempotency_key: str,
+        tariff_id: str = "saas_per_ob_v1",
+        mode: str = "production",
+    ) -> SettlementIngestResponse:
+        if not obligations:
+            raise ValidationError("obligations must not be empty")
+        _validate_non_empty(idempotency_key, "idempotency_key")
+        return SettlementIngestResponse.model_validate(
+            self._request(
+                "POST",
+                "/v1/settlement/obligations",
+                idempotency_key=idempotency_key,
+                json_body={
+                    "obligations": list(obligations),
+                    "idempotency_key": idempotency_key,
+                    "tariff_id": tariff_id,
+                    "mode": mode,
+                },
+            )
+        )
+
+    def settlement_list(
+        self,
+        *,
+        status: Optional[str] = None,
+        source_platform: Optional[str] = None,
+        batch_id: Optional[str] = None,
+        limit: int = 50,
+        offset: int = 0,
+    ) -> Dict[str, Any]:
+        params: Dict[str, Any] = {"limit": limit, "offset": offset}
+        if status:
+            params["status"] = status
+        if source_platform:
+            params["source_platform"] = source_platform
+        if batch_id:
+            params["batch_id"] = batch_id
+        return self._request("GET", "/v1/settlement/obligations", params=params)
+
+    def settlement_status(self, target_id: str) -> SettlementStatusResponse:
+        _validate_non_empty(target_id, "target_id")
+        return SettlementStatusResponse.model_validate(
+            self._request("GET", f"/v1/settlement/status/{target_id}")
+        )
+
+    def settlement_receipt(self, target_id: str) -> SettlementReceiptResponse:
+        _validate_non_empty(target_id, "target_id")
+        return SettlementReceiptResponse.model_validate(
+            self._request("GET", f"/v1/settlement/receipts/{target_id}")
+        )
+
+    def settlement_export(
+        self,
+        *,
+        format: str = "json",
+        batch_id: Optional[str] = None,
+    ) -> SettlementExportResponse:
+        fmt = format.strip().lower()
+        if fmt not in ("json", "csv"):
+            raise ValidationError("format must be 'json' or 'csv'")
+        params: Dict[str, Any] = {"format": fmt}
+        if batch_id:
+            params["batch_id"] = batch_id
+        if fmt == "csv":
+            headers = build_headers(self.config, require_auth=True)
+            resp = self._client.request(
+                "GET",
+                f"{self.config.base_url}/v1/settlement/export",
+                headers=headers,
+                params=params,
+            )
+            raise_for_response(resp)
+            lines = [ln for ln in resp.text.splitlines() if ln.strip()]
+            return SettlementExportResponse(
+                ok=True,
+                record_count=max(0, len(lines) - 1),
+                csv_text=resp.text,
+            )
+        return SettlementExportResponse.model_validate(
+            self._request("GET", "/v1/settlement/export", params=params)
+        )
+
 
 class AsyncExergyNetClient:
     """Asynchronous client for ExergyNet Portal & Explorer external APIs."""
@@ -656,6 +785,77 @@ class AsyncExergyNetClient:
                 idempotency_key=idempotency_key,
                 extra_headers=extra_hdrs or None,
             )
+        )
+
+    async def settlement_health(self) -> SettlementHealthResponse:
+        return SettlementHealthResponse.model_validate(
+            await self._request("GET", "/v1/settlement/health", require_auth=False)
+        )
+
+    async def settlement_tariffs(self) -> SettlementTariffsResponse:
+        return SettlementTariffsResponse.model_validate(
+            await self._request("GET", "/v1/settlement/tariffs", require_auth=False)
+        )
+
+    async def settlement_quote(
+        self,
+        *,
+        obligation_count: int,
+        gross_value_per_obligation_micro: int = 10_000,
+        batch_size: int = 10_000,
+        tariff_id: str = "saas_per_ob_v1",
+    ) -> SettlementQuoteResponse:
+        if obligation_count <= 0:
+            raise ValidationError("obligation_count must be positive")
+        return SettlementQuoteResponse.model_validate(
+            await self._request(
+                "POST",
+                "/v1/settlement/quote",
+                require_auth=False,
+                json_body={
+                    "obligation_count": obligation_count,
+                    "gross_value_per_obligation_micro": gross_value_per_obligation_micro,
+                    "batch_size": batch_size,
+                    "tariff_id": tariff_id,
+                },
+            )
+        )
+
+    async def settlement_ingest(
+        self,
+        *,
+        obligations: Sequence[Dict[str, Any]],
+        idempotency_key: str,
+        tariff_id: str = "saas_per_ob_v1",
+        mode: str = "production",
+    ) -> SettlementIngestResponse:
+        if not obligations:
+            raise ValidationError("obligations must not be empty")
+        _validate_non_empty(idempotency_key, "idempotency_key")
+        return SettlementIngestResponse.model_validate(
+            await self._request(
+                "POST",
+                "/v1/settlement/obligations",
+                idempotency_key=idempotency_key,
+                json_body={
+                    "obligations": list(obligations),
+                    "idempotency_key": idempotency_key,
+                    "tariff_id": tariff_id,
+                    "mode": mode,
+                },
+            )
+        )
+
+    async def settlement_status(self, target_id: str) -> SettlementStatusResponse:
+        _validate_non_empty(target_id, "target_id")
+        return SettlementStatusResponse.model_validate(
+            await self._request("GET", f"/v1/settlement/status/{target_id}")
+        )
+
+    async def settlement_receipt(self, target_id: str) -> SettlementReceiptResponse:
+        _validate_non_empty(target_id, "target_id")
+        return SettlementReceiptResponse.model_validate(
+            await self._request("GET", f"/v1/settlement/receipts/{target_id}")
         )
 
 

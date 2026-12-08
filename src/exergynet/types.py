@@ -197,3 +197,68 @@ class L0StatsResponse(_ExergyModel):
     registered_nodes: Optional[int] = None
     active_nodes: Optional[int] = None
     metric_provenance: Optional[Dict[str, Any]] = None
+
+
+class SettlementHealthResponse(_ExergyModel):
+    ok: bool = True
+    service: Optional[str] = None
+    status: Optional[str] = None
+    chain_id: Optional[int] = None
+    settlement_contract: Optional[str] = None
+    supported_envelopes: List[int] = Field(default_factory=list)
+    default_tariff_id: Optional[str] = None
+    default_fee_per_obligation_usd: Optional[str] = None
+    custody_boundary: Optional[Dict[str, Any]] = None
+    totals: Optional[Dict[str, Any]] = None
+
+
+class SettlementTariffsResponse(_ExergyModel):
+    ok: bool = True
+    currency: Optional[str] = None
+    unit: Optional[str] = None
+    existing_gen0_gen1_uncharged_without_opt_in: Optional[bool] = None
+    tariffs: List[Dict[str, Any]] = Field(default_factory=list)
+
+
+class SettlementQuoteResponse(_ExergyModel):
+    ok: bool = True
+    quote: Dict[str, Any] = Field(default_factory=dict)
+
+
+class SettlementIngestResponse(_ExergyModel):
+    ok: bool = True
+    ingested: Optional[bool] = None
+    idempotent: Optional[bool] = None
+    batch_id: Optional[str] = None
+    status: Optional[str] = None
+    funding_mode: Optional[str] = None
+    custody_mode: Optional[str] = None
+    tariff_id: Optional[str] = None
+    batch_merkle_root: Optional[str] = None
+    obligation_count: Optional[int] = None
+    gross_value_micro: Optional[str] = None
+    service_fee_micro: Optional[str] = None
+    service_fee_usd: Optional[str] = None
+    obligations: List[Dict[str, Any]] = Field(default_factory=list)
+
+
+class SettlementStatusResponse(_ExergyModel):
+    ok: bool = True
+    kind: Optional[str] = None
+    batch: Optional[Dict[str, Any]] = None
+    obligation: Optional[Dict[str, Any]] = None
+
+
+class SettlementReceiptResponse(_ExergyModel):
+    ok: bool = True
+    receipt: Dict[str, Any] = Field(default_factory=dict)
+
+
+class SettlementExportResponse(_ExergyModel):
+    ok: bool = True
+    developer_id: Optional[str] = None
+    record_count: int = 0
+    totals: Optional[Dict[str, Any]] = None
+    records: List[Dict[str, Any]] = Field(default_factory=list)
+    csv_text: Optional[str] = None
+

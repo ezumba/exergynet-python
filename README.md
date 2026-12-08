@@ -15,6 +15,7 @@ pip install exergynet
 - **Authentication & Account**: `auth_register`, `auth_login`, `auth_me`, `auth_rotate_key`, `developer_me`, `developer_stats`
 - **xLMP Persistent State & Proofs**: `xlmp_ingest`, `xlmp_query`, `xlmp_zk_query`, `xlmp_governed_query`, `xlmp_prove`, `xlmp_proof_status`, `vault_list`, `vault_content`
 - **Vanguard Inference**: `chat_completions` (OpenAI-compatible `vanguard-standard`, `vanguard-pro`, `vanguard-ultra`), `extract`
+- **Settlement-as-a-Service (SaaS)**: `settlement_health`, `settlement_tariffs`, `settlement_quote`, `settlement_ingest`, `settlement_list`, `settlement_status`, `settlement_receipt`, `settlement_export` (`FEE_ONLY_AGGREGATION` live; third-party principal custody gated)
 - **Omega Agent Control & Discovery**: `omega_overview`, `omega_models`, `omega_agents`, `omega_create_agent`, `omega_budget_intents`, `omega_create_budget_intent`
 - **Public Read-Only Telemetry & Discovery**: `health`, `services_catalog`, `l0_stats`, `l0_transactions`, `explorer_state`, `nodes_map`
 - **AERIS Witness**: `aeris_witness`
@@ -53,6 +54,36 @@ print(completion.usage)
 ```
 
 Async usage is available via `AsyncExergyNetClient`.
+
+## Settlement-as-a-Service Quickstart
+
+```python
+import os
+from exergynet import ExergyNetClient
+
+with ExergyNetClient(api_key=os.environ["EXERGYNET_API_KEY"]) as client:
+    quote = client.settlement_quote(obligation_count=10_000, tariff_id="saas_per_ob_v1")
+    print(quote.quote["service_fee_usd"])
+
+    batch = client.settlement_ingest(
+        idempotency_key="epoch-2026-12-08-001",
+        tariff_id="saas_per_ob_v1",
+        mode="sandbox",  # Use "production" with purchased cash balance for live fee capture
+        obligations=[
+            {
+                "external_obligation_id": "x402-call-001",
+                "source_platform": "x402",
+                "subject_ref": "agent-alpha",
+                "counterparty_ref": "api-gateway",
+                "gross_value_micro": 50_000,
+            }
+        ],
+    )
+    receipt = client.settlement_receipt(batch.obligations[0]["id"])
+    assert receipt.receipt["merkle_verified"] is True
+```
+
+See `examples/settlement_saas.py` for the full lifecycle including CSV reconciliation export.
 
 ## Security & Reliability
 
