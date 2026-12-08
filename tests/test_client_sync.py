@@ -141,7 +141,13 @@ def test_vanguard_chat_completions_architecture_header():
                 "id": "chatcmpl-gen1",
                 "object": "chat.completion",
                 "model": "vanguard-pro",
-                "choices": [{"index": 0, "message": {"role": "assistant", "content": "GEN1_OK"}, "finish_reason": "stop"}],
+                "choices": [
+                    {
+                        "index": 0,
+                        "message": {"role": "assistant", "content": "GEN1_OK"},
+                        "finish_reason": "stop",
+                    }
+                ],
                 "usage": {"prompt_tokens": 5, "completion_tokens": 2, "total_tokens": 7},
             },
         )
